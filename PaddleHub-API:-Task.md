@@ -94,3 +94,34 @@ hub.TextClassifierTask(
 ```python
 
 ```
+
+### Class `hub.SequenceLabelTask`
+序列标注Task，度量指标为F1，损失函数为交叉熵Loss。
+```python
+hub.SequenceLabelTask(
+    feature,
+    max_seq_len,
+    num_classes,
+    data_reader,
+    feed_list,
+    startup_program=None,
+    config=None):
+```
+
+**参数**
+> * feature (fluid.Variable): 
+> * num_classes (int): 分类任务的类别数量
+> * data_reader: 提供数据的Reader
+> * feed_list (list): 待feed变量的名字列表
+> * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
+> * config ([RunConfig]()): 运行配置
+
+**返回**
+
+`SequenceLabelTask`
+
+**示例**
+
+```python
+
+```
