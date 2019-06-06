@@ -64,9 +64,9 @@ hub.ClassifierTask(
 
 
 ### Class `hub.TextClassifierTask`
-
+文本分类任务Task，该Task在用户传入的特征向量上添加了一个dropout prob为0.1的dropout层，接着添加若干个激活函数为ReLU的全连接层，以及一个激活函数为softmax的全连接层来实现分类功能，度量指标为准确率，损失函数为交叉熵Loss。
 ```python
-hub.ClassifierTask(
+hub.TextClassifierTask(
     data_reader,
     feature,
     num_classes,
@@ -87,11 +87,10 @@ hub.ClassifierTask(
 
 **返回**
 
-`ClassifierTask`
+`TextClassifierTask`
 
 **示例**
 
 ```python
 
 ```
-同[hub.ClassifierTask](#hub.ClassifierTask)
