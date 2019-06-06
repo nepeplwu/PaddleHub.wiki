@@ -94,4 +94,4 @@ hub.ClassifierTask(
 ```python
 
 ```
-同[hub.ClassifierTask]()
+同[hub.ClassifierTask](#hub.ClassifierTask)
