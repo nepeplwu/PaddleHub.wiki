@@ -30,20 +30,20 @@ hub.BasicTask(
 
 ```python
 hub.ClassifierTask(
-    data_reader,
     feature,
     num_classes,
     feed_list,
+    data_reader,
     startup_program=None,
     config=None,
     hidden_units=None):
 ```
 
 **参数**
-> * data_reader: 提供数据的Reader
 > * feature (fluid.Variable): 
 > * num_classes (int): 分类任务的类别数量
 > * feed_list (list): 待feed变量的名字列表
+> * data_reader: 提供数据的Reader
 > * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
 > * config ([RunConfig]()): 运行配置
 > * hidden_units (list): 所有隐藏单元使用ReLU激活函数
@@ -67,20 +67,20 @@ hub.ClassifierTask(
 文本分类任务Task，该Task基于输入的特征，添加一个Dropout层，以及一个或多个全连接层来创建一个文本分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
 ```python
 hub.TextClassifierTask(
-    data_reader,
     feature,
     num_classes,
     feed_list,
+    data_reader,
     startup_program=None,
     config=None,
     hidden_units=None):
 ```
 
 **参数**
-> * data_reader: 提供数据的Reader
 > * feature (fluid.Variable): 
 > * num_classes (int): 分类任务的类别数量
 > * feed_list (list): 待feed变量的名字列表
+> * data_reader: 提供数据的Reader
 > * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
 > * config ([RunConfig]()): 运行配置
 > * hidden_units (list): 所有隐藏单元使用ReLU激活函数
@@ -102,8 +102,8 @@ hub.SequenceLabelTask(
     feature,
     max_seq_len,
     num_classes,
-    data_reader,
     feed_list,
+    data_reader,
     startup_program=None,
     config=None):
 ```
@@ -111,8 +111,8 @@ hub.SequenceLabelTask(
 **参数**
 > * feature (fluid.Variable): 
 > * num_classes (int): 分类任务的类别数量
-> * data_reader: 提供数据的Reader
 > * feed_list (list): 待feed变量的名字列表
+> * data_reader: 提供数据的Reader
 > * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
 > * config ([RunConfig]()): 运行配置
 
