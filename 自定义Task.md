@@ -64,12 +64,10 @@ def _log_interval_event(self, run_states):
 > `run_states`: 一个list对象，list中的每一个元素都是[RunState]()对象，该list包含了整个从上一次该事件被触发到本次被触发的状态数据
 
 ##  `_save_ckpt_interval_event`
-当进行finetune时，该事件被触发。通过继承实现该函数，用户可以在定期保存checkpoint
+当调用`finetune` 或者 `finetune_and_eval`接口时，该事件被触发。通过继承实现该函数，用户可以在定期保存checkpoint
 
 ```python
 # 代码示例
 def _save_ckpt_interval_event(self):
     self.save_checkpoint(self.current_epoch, self.current_step)
 ```
-
-# 环境变量
