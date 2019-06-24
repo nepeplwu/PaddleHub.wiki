@@ -71,3 +71,12 @@ def _log_interval_event(self, run_states):
 def _save_ckpt_interval_event(self):
     self.save_checkpoint(self.current_epoch, self.current_step)
 ```
+
+##  `_save_ckpt_interval_event`
+调用*finetune_and_eval*接口时，每当命中用户设置的评估周期时（[RunConfig.eval_interval]()），该事件被触发。通过继承实现该函数，用户可以在定期触发评估操作
+
+```python
+# 代码示例
+def _eval_interval_event(self):
+    self.eval(phase="dev")
+```
