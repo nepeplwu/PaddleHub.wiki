@@ -16,6 +16,22 @@ hub.BasicTask(
 > * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
 > * config ([RunConfig]()): 运行配置
 
+## 基本概念
+
+### phase
+Task可以有不同的执行状态（训练/测试/预测），在不同状态下所获取到的属性会有区别，例如，当处于训练状态时，通过task获取到的feed_list除了输入特征外，还包括输入label，而处于预测状态时，所获取到的feed_list只包括输入特征
+
+Task通过phase属性来区分不同的状态，对应的关系如下：
+
+|phase|状态|
+|-|-|
+|train|训练|
+|val, dev, test|评估|
+|predict, inference|预测|
+
+### env
+Task中的每个状态，都会有一个对应的[RunEnv]()对象用于管理属性
+
 ## Func `phase_guard`
 配合使用python的“with”语句来改变task的phase状态
 
