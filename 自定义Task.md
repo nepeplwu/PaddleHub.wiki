@@ -82,7 +82,7 @@ def _eval_interval_event(self):
 ```
 
 ##  `_run_step_event`
-调用*eval*/*predict*/*finetune_and_eval*/*finetune*等接口时，每执行一次计算图，该事件被触发。通过继承实现该函数，用户可以所需操作
+调用*eval*、*predict*、*finetune_and_eval*、*finetune*等接口时，每执行一次计算，该事件被触发。通过继承实现该函数，用户可以所需操作
 
 ```python
 # 代码示例
