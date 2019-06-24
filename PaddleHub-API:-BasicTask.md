@@ -1,4 +1,4 @@
-### Class `hub.BasicTask`
+# Class `hub.BasicTask`
 ```python
 hub.BasicTask(
     feed_list,
@@ -16,6 +16,100 @@ hub.BasicTask(
 > * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
 > * config ([RunConfig]()): 运行配置
 
-**返回**
+## Func `phase_guard`
+配合使用python的“with”语句来改变task的phase状态
 
-`BasicTask`
+**参数**
+> * phase: 所要切换的phase状态
+>
+
+**示例**
+```python
+import paddlehub as hub
+...
+# 打印该task进行过多少个step的训练
+with task.phase_guard("train"):
+    print(task.current_step)
+```
+
+## Func `enter_phase`
+改变task的phase状态
+
+**参数**
+> * phase: 所要切换的phase状态
+>
+
+**示例**
+```python
+import paddlehub as hub
+...
+# 打印该task进行过多少个step的训练
+task.enter_phase("train")
+print(task.current_step)
+```
+
+## Func `exit_phase`
+退出task的当前phase状态，回到上一步的状态
+
+**参数**
+> * phase: 所要切换的phase状态
+>
+
+**示例**
+```python
+import paddlehub as hub
+...
+task.enter_phase("train")
+task.exit_phase()
+```
+
+## Property `is_train_phase`
+判断是否处于训练阶段
+
+## Property `is_test_phase`
+判断是否处于评估阶段
+
+## Property `is_predict_phase`
+判断是否处于预测阶段
+
+## Property `phase`
+当前的phase
+
+## Property `env`
+当前环境[RunEnv]()对象
+
+## Property `py_reader`
+当前环境中的PyReader对象
+
+## Property `current_step`
+当前环境所执行过的step数
+
+## Property `current_epoch`
+当前环境所执行过的epoch数量
+
+## Property `main_program`
+当前环境对应的主Program，包含训练/评估/预测所需的计算图
+
+## Property `startup_program`
+当前环境对应的初始化Program，包含初始化op
+
+## Property `reader`
+当前环境下对应的数据Reader
+
+## Property `loss`
+当前环境下对应的loss Variable，只在test和train phase有效
+
+## Property `label`
+当前环境下对应的label Variable，只在test和train phase有效
+
+## Property `outputs`
+当前环境下对应的outputs Variable
+
+## Property `metrics`
+当前环境下对应的metrics Variable，只在test和train phase有效
+
+## Property `feed_list`
+当前环境下对应的feed list
+
+## Property `fetch_list`
+当前环境下对应的fetch_list
