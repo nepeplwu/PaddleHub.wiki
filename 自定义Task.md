@@ -25,7 +25,7 @@ def _build_env_end_event(self):
 ```
 
 ##  `_eval_start_event`
-当开始一次评估时，该事件被触发。通过继承实现该函数，用户可以在开始一次评估操作前进行对应操作，例如写日志
+当开始一次evaluate时，该事件被触发。通过继承实现该函数，用户可以在开始一次evaluate操作前进行对应操作，例如写日志
 
 ```python
 # 代码示例
@@ -33,7 +33,7 @@ def _eval_start_event(self):
     logger.info("Evaluation on {} dataset start".format(self.phase))
 ```
 ##  `_eval_end_event`
-当结束一次评估时，该事件被触发。通过继承实现该函数，用户可以在完成一次评估操作后进行对应操作，例如计算运行速度
+当结束一次evaluate时，该事件被触发。通过继承实现该函数，用户可以在完成一次evaluate操作后进行对应操作，例如计算运行速度
 
 ```python
 # 代码示例
@@ -72,11 +72,38 @@ def _save_ckpt_interval_event(self):
     self.save_checkpoint(self.current_epoch, self.current_step)
 ```
 
-##  `_save_ckpt_interval_event`
-调用*finetune_and_eval*接口时，每当命中用户设置的评估周期时（[RunConfig.eval_interval]()），该事件被触发。通过继承实现该函数，用户可以在定期触发评估操作
+##  `_eval_interval_event`
+调用*finetune_and_eval*接口时，每当命中用户设置的评估周期时（[RunConfig.eval_interval]()），该事件被触发。通过继承实现该函数，用户可以实现定期触发评估操作
 
 ```python
 # 代码示例
 def _eval_interval_event(self):
     self.eval(phase="dev")
+```
+
+##  `_run_step_event`
+调用*eval*/*predict*/*finetune_and_eval*/*finetune*等接口时，每执行一次计算图，该事件被触发。通过继承实现该函数，用户可以所需操作
+
+```python
+# 代码示例
+def _run_step_event(self, run_state):
+    self.eval(phase="dev")
+```
+
+##  `_finetune_start_event`
+当开始一次finetune时，该事件被触发。通过继承实现该函数，用户可以在开始一次finetune操作前进行对应操作，例如写日志
+
+```python
+# 代码示例
+def _finetune_start_event(self):
+    logger.info("PaddleHub finetune start")
+```
+
+##  `_finetune_start_event`
+当结束一次finetune时，该事件被触发。通过继承实现该函数，用户可以在结束一次finetune操作后进行对应操作，例如写日志
+
+```python
+# 代码示例
+def _finetune_end_event(self):
+    logger.info("PaddleHub finetune finished.")
 ```
