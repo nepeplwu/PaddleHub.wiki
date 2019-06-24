@@ -1,4 +1,4 @@
-### Class `hub.MultiLabelClassifierTask`
+# Class `hub.MultiLabelClassifierTask`
 多标签分类Task，继承自[BasicTask]()，该Task基于输入的特征，添加一个或多个全连接层来创建一个多标签分类任务用于finetune，度量指标为多个标签的平均AUC，损失函数为多个标签的平均交叉熵。
 ```python
 hub.MultiLabelClassifierTask(
