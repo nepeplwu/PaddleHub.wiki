@@ -26,7 +26,7 @@ hub.BasicTask(
 
 
 ### Class `hub.ImageClassifierTask`
-通用的分类任务Task，该Task基于输入的特征，添加一个或多个全连接层来创建一个分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
+通用的分类任务Task，继承自[BasicTask]()，该Task基于输入的特征，添加一个或多个全连接层来创建一个分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
 
 ```python
 hub.ImageClassifierTask(
@@ -58,7 +58,7 @@ hub.ImageClassifierTask(
 
 
 ### Class `hub.TextClassifierTask`
-文本分类任务Task，该Task基于输入的特征，添加一个Dropout层，以及一个或多个全连接层来创建一个文本分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
+文本分类任务Task，继承自[BasicTask]()，该Task基于输入的特征，添加一个Dropout层，以及一个或多个全连接层来创建一个文本分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
 ```python
 hub.TextClassifierTask(
     feature,
@@ -88,7 +88,7 @@ hub.TextClassifierTask(
 [文本分类](https://github.com/PaddlePaddle/PaddleHub/blob/develop/demo/text-classification/text_classifier.py)
 
 ### Class `hub.SequenceLabelTask`
-序列标注Task，该Task基于输入的特征，添加一个全连接层来创建一个序列标注任务用于finetune，度量指标为F1，损失函数为交叉熵Loss。
+序列标注Task，继承自[BasicTask]()，该Task基于输入的特征，添加一个全连接层来创建一个序列标注任务用于finetune，度量指标为F1，损失函数为交叉熵Loss。
 ```python
 hub.SequenceLabelTask(
     feature,
@@ -117,7 +117,7 @@ hub.SequenceLabelTask(
 [序列标注](https://github.com/PaddlePaddle/PaddleHub/blob/develop/demo/sequence-labeling/sequence_label.py)
 
 ### Class `hub.MultiLabelClassifierTask`
-多标签分类Task，该Task基于输入的特征，添加一个或多个全连接层来创建一个多标签分类任务用于finetune，度量指标为多个标签的平均AUC，损失函数为多个标签的平均交叉熵。
+多标签分类Task，继承自[BasicTask]()，该Task基于输入的特征，添加一个或多个全连接层来创建一个多标签分类任务用于finetune，度量指标为多个标签的平均AUC，损失函数为多个标签的平均交叉熵。
 ```python
 hub.MultiLabelClassifierTask(
     feature,
