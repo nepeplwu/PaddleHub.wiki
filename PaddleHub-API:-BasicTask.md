@@ -1,4 +1,5 @@
 # Class `hub.BasicTask`
+基础的Task类，封装了finetune、eval、finetune_and_eval、predict等基础接口以及事件的回调机制。该类无法直接使用，需要继承实现特定接口
 ```python
 hub.BasicTask(
     feed_list,
@@ -7,7 +8,6 @@ hub.BasicTask(
     startup_program=None,
     config=None):
 ```
-基础的Task类，封装了finetune、eval、finetune_and_eval、predict等基础接口以及事件的回调机制。该类无法直接使用，需要继承实现特定接口
 
 **参数**
 > * feed_list (list): 待feed变量的名字列表
