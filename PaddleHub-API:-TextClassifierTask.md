@@ -1,4 +1,4 @@
-### Class `hub.TextClassifierTask`
+# Class `hub.TextClassifierTask`
 文本分类任务Task，继承自[BasicTask]()，该Task基于输入的特征，添加一个Dropout层，以及一个或多个全连接层来创建一个文本分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
 ```python
 hub.TextClassifierTask(
