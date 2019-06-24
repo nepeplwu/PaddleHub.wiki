@@ -50,7 +50,7 @@ def _eval_end_event(self, run_states):
 > `run_states`: 一个list对象，list中的每一个元素都是[RunState]()对象，该list包含了整个评估过程的状态数据。
 
 ##  `_log_interval_event`
-当进行finetune时，该事件被触发。通过继承实现该函数，用户可以在finetune过程中定期打印所需数据，例如计算运行速度、loss、准确率等
+调用*finetune* 或者 *finetune_and_eval*接口时，每当命中用户设置的日志打印周期时（[RunConfig.log_interval]()）。通过继承实现该函数，用户可以在finetune过程中定期打印所需数据，例如计算运行速度、loss、准确率等
 
 ```python
 # 代码示例
@@ -64,7 +64,7 @@ def _log_interval_event(self, run_states):
 > `run_states`: 一个list对象，list中的每一个元素都是[RunState]()对象，该list包含了整个从上一次该事件被触发到本次被触发的状态数据
 
 ##  `_save_ckpt_interval_event`
-当调用`finetune` 或者 `finetune_and_eval`接口时，该事件被触发。通过继承实现该函数，用户可以在定期保存checkpoint
+调用*finetune* 或者 *finetune_and_eval*接口时，每当命中用户设置的保存周期时（[RunConfig.save_ckpt_interval]()），该事件被触发。通过继承实现该函数，用户可以在定期保存checkpoint
 
 ```python
 # 代码示例
