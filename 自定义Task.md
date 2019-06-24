@@ -1,53 +1,42 @@
 在PaddleHub中，Task代表了一个fine-tune的任务。任务中包含了执行该任务相关的Program、数据Reader、运行配置、Feed列表等内容。PaddleHub将这些数据的通用处理流程都进行了封装，提供了BasicTask，用户可以便捷的继承该Task，实现自己所需的功能
 
-## 组网事件
+# 组网事件
 
-## 运行事件
-###  `_build_env_start_event`
-```python
-_build_env_start_event(self)
-```
+# 运行事件
+BasicTask定义了一系列的运行时回调事件，在特定的时机时触发对应的事件
+
+##  `_build_env_start_event`
+
 当需要进行一个新的运行环境构建时，该事件被触发。通过继承实现该函数，用户可以在一个环境开始构建前进行对应操作，例如写日志
 
-### 示例
 ```python
+# 代码示例
 def _build_env_start_event(self):
     logger.info("Start to build env {}".format(self.phase))
 ```
 
-###  `_build_env_end_event`
-```python
-_build_env_end_event(self)
-```
+##  `_build_env_end_event`
 当一个新的运行环境构建完成时，该事件被触发。通过继承实现该函数，用户可以在一个环境构建结束后进行对应操作，例如写日志
-### 示例
+
 ```python
+# 代码示例
 def _build_env_end_event(self):
     logger.info("End of build env {}".format(self.phase))
 ```
 
-###  `_eval_start_event`
+##  `_eval_start_event`
 当开始一次评估时，该事件被触发。通过继承实现该函数，用户可以在开始一次评估操作前进行对应操作，例如写日志
-```python
-_eval_start_event(self)
-```
 
-### 示例
 ```python
+# 代码示例
 def _eval_start_event(self):
     logger.info("Evaluation on {} dataset start".format(self.phase))
 ```
-###  `_eval_end_event`
+##  `_eval_end_event`
 当结束一次评估时，该事件被触发。通过继承实现该函数，用户可以在完成一次评估操作后进行对应操作，例如计算运行速度
-```python
-_eval_end_event(
-    self,
-    run_states)
-```
-> `run_states`: 一个list对象，list中的包含了一系列的[RunState]评估过程的状态数据。详见[RunState]()
 
-### 示例
 ```python
+# 代码示例
 def _eval_end_event(self, run_states):
     run_step = 0
     for run_state in run_states:
@@ -58,5 +47,29 @@ def _eval_end_event(self, run_states):
     logger.info("[%s dataset evaluation result] [step/sec: %.2f]" %
         (self.phase, run_speed))
 ```
+> `run_states`: 一个list对象，list中的每一个元素都是[RunState]()对象，该list包含了整个评估过程的状态数据。
 
-##环境变量
+##  `_log_interval_event`
+当进行finetune时，该事件被触发。通过继承实现该函数，用户可以在finetune过程中定期打印所需数据，例如计算运行速度、loss、准确率等
+
+```python
+# 代码示例
+def _log_interval_event(self, run_states):
+    avg_loss, avg_acc, run_speed = self._calculate_metrics(run_states)
+    self.env.loss_scalar.add_record(self.current_step, avg_loss)
+    self.env.acc_scalar.add_record(self.current_step, avg_acc)
+    logger.info("step %d: loss=%.5f acc=%.5f [step/sec: %.2f]" %
+        (self.current_step, avg_loss, avg_acc, run_speed))
+```
+> `run_states`: 一个list对象，list中的每一个元素都是[RunState]()对象，该list包含了整个从上一次该事件被触发到本次被触发的状态数据
+
+##  `_save_ckpt_interval_event`
+当进行finetune时，该事件被触发。通过继承实现该函数，用户可以在定期保存checkpoint
+
+```python
+# 代码示例
+def _save_ckpt_interval_event(self):
+    self.save_checkpoint(self.current_epoch, self.current_step)
+```
+
+# 环境变量
