@@ -30,7 +30,7 @@ Task通过phase属性来区分不同的状态，对应的关系如下：
 |predict, inference|预测|
 
 ### env
-Task中的每个状态，都会有一个对应的[RunEnv]()对象用于管理属性
+Task中的每个状态，都会有一个对应的[RunEnv]()对象用于保存该状态下的属性
 
 ## Func `phase_guard`
 配合使用python的“with”语句来改变task的phase状态
