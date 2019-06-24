@@ -108,7 +108,7 @@ task.exit_phase()
 ## Property `metrics`
 当前环境下对应的metrics Variable，只在test和train phase有效
 
-## Property `feed_list`
+## Property  `feed_list`
 当前环境下对应的feed list
 
 ## Property `fetch_list`
