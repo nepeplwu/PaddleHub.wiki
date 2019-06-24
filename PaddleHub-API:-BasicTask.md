@@ -63,6 +63,58 @@ task.enter_phase("train")
 task.exit_phase()
 ```
 
+## Func `save_checkpoint`
+保存当前的checkpoint到config指定的目录
+
+**示例**
+```python
+import paddlehub as hub
+...
+with task.phase_guard("train"):
+    task.save_checkpoint()
+```
+
+## Func `load_checkpoint`
+从config指定的checkpoint目录中加载checkpoint数据
+
+**示例**
+```python
+import paddlehub as hub
+...
+with task.phase_guard("train"):
+    task.load_checkpoint()
+```
+
+## Func `save_parameters`
+保存参数到指定的目录
+
+**参数**
+> * dirname: 保存参数的目录
+>
+
+**示例**
+```python
+import paddlehub as hub
+...
+with task.phase_guard("train"):
+    task.save_parameters("./params")
+```
+
+## Func `load_parameters`
+从指定的目录中加载参数
+
+**参数**
+> * dirname: 待加载参数所在目录
+>
+
+**示例**
+```python
+import paddlehub as hub
+...
+with task.phase_guard("train"):
+    task.load_parameters("./params")
+```
+
 ## Property `is_train_phase`
 判断是否处于训练阶段
 
