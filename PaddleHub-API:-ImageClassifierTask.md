@@ -1,0 +1,27 @@
+```python
+hub.ImageClassifierTask(
+    feature,
+    num_classes,
+    feed_list,
+    data_reader,
+    startup_program=None,
+    config=None,
+    hidden_units=None):
+```
+
+**参数**
+> * feature (fluid.Variable): 
+> * num_classes (int): 分类任务的类别数量
+> * feed_list (list): 待feed变量的名字列表
+> * data_reader: 提供数据的Reader
+> * startup_program (fluid.Program): 存储了模型参数初始化op的Program，如果未提供，则使用fluid.default_startup_program()
+> * config ([RunConfig]()): 运行配置
+> * hidden_units (list): 所有隐藏单元使用ReLU激活函数
+
+**返回**
+
+`ImageClassifierTask`
+
+**示例**
+
+[图像分类](https://github.com/PaddlePaddle/PaddleHub/blob/develop/demo/image-classification/img_classifier.py)
