@@ -25,11 +25,11 @@ hub.BasicTask(
 `BasicTask`
 
 
-### Class `hub.ClassifierTask`
+### Class `hub.ImageClassifierTask`
 通用的分类任务Task，该Task基于输入的特征，添加一个或多个全连接层来创建一个分类任务用于finetune，度量指标为准确率，损失函数为交叉熵Loss。
 
 ```python
-hub.ClassifierTask(
+hub.ImageClassifierTask(
     feature,
     num_classes,
     feed_list,
@@ -54,13 +54,7 @@ hub.ClassifierTask(
 
 **示例**
 
-```python
-
-```
-
-### Class `hub.ImageClassifierTask`
-
-同[hub.ClassifierTask]()
+[图像分类](https://github.com/PaddlePaddle/PaddleHub/blob/develop/demo/image-classification/img_classifier.py)
 
 
 ### Class `hub.TextClassifierTask`
@@ -91,9 +85,7 @@ hub.TextClassifierTask(
 
 **示例**
 
-```python
-
-```
+[文本分类](https://github.com/PaddlePaddle/PaddleHub/blob/develop/demo/text-classification/text_classifier.py)
 
 ### Class `hub.SequenceLabelTask`
 序列标注Task，该Task基于输入的特征，添加一个全连接层来创建一个序列标注任务用于finetune，度量指标为F1，损失函数为交叉熵Loss。
@@ -122,6 +114,4 @@ hub.SequenceLabelTask(
 
 **示例**
 
-```python
-
-```
+[序列标注](https://github.com/PaddlePaddle/PaddleHub/blob/develop/demo/sequence-labeling/sequence_label.py)
