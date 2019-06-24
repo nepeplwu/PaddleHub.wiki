@@ -13,6 +13,9 @@ PaddleHub的Task通过不同的phase状态来控制，每个phase都有对应的
 ## Property `startup_program`
 该环境对应的初始化Program，包含初始化操作的计算图
 
+## Property `py_reader`
+该环境中的PyReader对象
+
 ## Property `reader`
 该环境下对应的数据Reader
 
