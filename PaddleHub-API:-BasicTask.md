@@ -115,6 +115,46 @@ with task.phase_guard("train"):
     task.load_parameters("./params")
 ```
 
+## Func `finetune`
+根据config配置进行finetune
+
+**示例**
+```python
+import paddlehub as hub
+...
+task.finetune()
+```
+
+## Func `finetune_and_eval`
+根据config配置进行finetune，并且定期进行eval
+
+**示例**
+```python
+import paddlehub as hub
+...
+task.finetune_and_eval()
+```
+
+## Func `eval`
+根据config配置进行eval
+
+**示例**
+```python
+import paddlehub as hub
+...
+task.eval()
+```
+
+## Func `predict`
+根据config配置进行predict
+
+**示例**
+```python
+import paddlehub as hub
+...
+task.predict()
+```
+
 ## Property `is_train_phase`
 判断是否处于训练阶段
 
