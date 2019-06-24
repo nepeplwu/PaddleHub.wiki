@@ -23,6 +23,23 @@ def _build_env_start_event(self):
 def _build_env_end_event(self):
     logger.info("End of build env {}".format(self.phase))
 ```
+##  `_finetune_start_event`
+当开始一次finetune时，该事件被触发。通过继承实现该函数，用户可以在开始一次finetune操作前进行对应操作，例如写日志
+
+```python
+# 代码示例
+def _finetune_start_event(self):
+    logger.info("PaddleHub finetune start")
+```
+
+##  `_finetune_end_event`
+当结束一次finetune时，该事件被触发。通过继承实现该函数，用户可以在结束一次finetune操作后进行对应操作，例如写日志
+
+```python
+# 代码示例
+def _finetune_end_event(self):
+    logger.info("PaddleHub finetune finished.")
+```
 
 ##  `_eval_start_event`
 当开始一次evaluate时，该事件被触发。通过继承实现该函数，用户可以在开始一次evaluate操作前进行对应操作，例如写日志
@@ -48,6 +65,24 @@ def _eval_end_event(self, run_states):
         (self.phase, run_speed))
 ```
 > `run_states`: 一个list对象，list中的每一个元素都是[RunState]()对象，该list包含了整个评估过程的状态数据。
+
+##  `_predict_start_event`
+当开始一次predict时，该事件被触发。通过继承实现该函数，用户可以在开始一次predict操作前进行对应操作，例如写日志
+
+```python
+# 代码示例
+def _predict_start_event(self):
+    logger.info("PaddleHub predict start")
+```
+
+##  `_predict_end_event`
+当结束一次predict时，该事件被触发。通过继承实现该函数，用户可以在结束一次predict操作后进行对应操作，例如写日志
+
+```python
+# 代码示例
+def _predict_end_event(self):
+    logger.info("PaddleHub predict finished.")
+```
 
 ##  `_log_interval_event`
 调用*finetune* 或者 *finetune_and_eval*接口时，每当命中用户设置的日志打印周期时（[RunConfig.log_interval]()）。通过继承实现该函数，用户可以在finetune过程中定期打印所需数据，例如计算运行速度、loss、准确率等
@@ -88,22 +123,4 @@ def _eval_interval_event(self):
 # 代码示例
 def _run_step_event(self, run_state):
     self.eval(phase="dev")
-```
-
-##  `_finetune_start_event`
-当开始一次finetune时，该事件被触发。通过继承实现该函数，用户可以在开始一次finetune操作前进行对应操作，例如写日志
-
-```python
-# 代码示例
-def _finetune_start_event(self):
-    logger.info("PaddleHub finetune start")
-```
-
-##  `_finetune_start_event`
-当结束一次finetune时，该事件被触发。通过继承实现该函数，用户可以在结束一次finetune操作后进行对应操作，例如写日志
-
-```python
-# 代码示例
-def _finetune_end_event(self):
-    logger.info("PaddleHub finetune finished.")
 ```
