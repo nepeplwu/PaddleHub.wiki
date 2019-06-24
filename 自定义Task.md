@@ -117,10 +117,11 @@ def _eval_interval_event(self):
 ```
 
 ##  `_run_step_event`
-调用*eval*、*predict*、*finetune_and_eval*、*finetune*等接口时，每执行一次计算，该事件被触发。通过继承实现该函数，用户可以所需操作
+调用*eval*、*predict*、*finetune_and_eval*、*finetune*等接口时，每执行一次计算，该事件被触发。通过继承实现该函数，用户可以实现所需操作
 
 ```python
 # 代码示例
 def _run_step_event(self, run_state):
-    self.eval(phase="dev")
+    ...
 ```
+> `run_states`: 一个[RunState]()对象，指明了该step的运行状态
