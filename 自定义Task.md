@@ -1,13 +1,56 @@
 在PaddleHub中，Task代表了一个fine-tune的任务。任务中包含了执行该任务相关的Program、数据Reader、运行配置、Feed列表等内容。PaddleHub将这些数据的通用处理流程都进行了封装，提供了BasicTask，用户可以便捷的继承该Task，实现自己所需的功能
 
 # 组网事件
+BasicTask定义了一系列的组网事件，当需要构建对应的Fluid Program时，相应的事件会被调用。通过重载实现对应的组网函数，用户可以实现自定义网络
+
+##  `_build_net`
+进行前向网络组网的函数，用户需要自定义实现该函数，函数需要返回对应预测结果的Variable列表
+
+```python
+# 代码示例
+def _build_net(self):
+    cls_feats = self.feature
+    if self.hidden_units is not None:
+        for n_hidden in self.hidden_units:
+            cls_feats = fluid.layers.fc(
+                input=cls_feats, size=n_hidden, act="relu")
+
+    logits = fluid.layers.fc(
+        input=cls_feats,
+        size=self.num_classes,
+        param_attr=fluid.ParamAttr(
+            name="cls_out_w",
+            initializer=fluid.initializer.TruncatedNormal(scale=0.02)),
+        bias_attr=fluid.ParamAttr(
+            name="cls_out_b", initializer=fluid.initializer.Constant(0.)),
+        act="softmax")
+
+    return [logits]
+```
+##  `_add_label`
+添加label的函数，用户需要自定义实现该函数，函数需要返回对应输入label的Variable
+
+```python
+# 代码示例
+def _add_label(self):
+    return fluid.layers.data(name="label", dtype="int64", shape=[1])
+```
+
+##  `_add_metrics`
+添加度量指标的函数，用户需要自定义实现该函数，函数需要返回对应度量指标的Variable列表。
+
+```python
+# 代码示例
+def _add_metrics(self):
+    return [fluid.layers.accuracy(input=self.outputs[0], label=self.label)]
+```
 
 # 运行事件
-BasicTask定义了一系列的运行时回调事件，在特定的时机时触发对应的事件
+BasicTask定义了一系列的运行时回调事件，在特定的时机时触发对应的事件，在自定的Task中，通过重载实现对应的回调函数，用户可以实现所需的功能
 
 ##  `_build_env_start_event`
 
-当需要进行一个新的运行环境构建时，该事件被触发。通过继承实现该函数，用户可以在一个环境开始构建前进行对应操作，例如写日志
+当需要进行一个新的运行环境构建时，该事件被触发。通过重载实现该函数，用户可以在一个环境开始构建前进行对应操作，例如写日志
 
 ```python
 # 代码示例
@@ -124,4 +167,4 @@ def _eval_interval_event(self):
 def _run_step_event(self, run_state):
     ...
 ```
-> `run_states`: 一个[RunState]()对象，指明了该step的运行状态
+> `run_state`: 一个[RunState]()对象，指明了该step的运行状态
