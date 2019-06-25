@@ -1,4 +1,15 @@
-在PaddleHub中，Task代表了一个fine-tune的任务。任务中包含了执行该任务相关的Program、数据Reader、运行配置、Feed列表等内容。PaddleHub将这些数据的通用处理流程都进行了封装，提供了BasicTask，用户可以便捷的继承该Task，实现自己所需的功能
+本节内容讲述如何继承[BasicTask]()来实现自定义Task。
+
+在了解本节内容之前，您需要先了解以下内容：
+* 任务基类[BasicTask]()
+* 运行状态[RunState]()
+* 运行环境[RunEnv]()
+
+当自定义一个Task时，我们并不需要重新实现eval、finetune等通用接口。一般来讲，新的Task与其他Task的区别在于
+* 网络结构
+* 评估指标
+
+这两者的差异可以通过重载BasicTask的组网事件和运行事件来实现
 
 # 组网事件
 BasicTask定义了一系列的组网事件，当需要构建对应的Fluid Program时，相应的事件会被调用。通过重载实现对应的组网函数，用户可以实现自定义网络
@@ -93,7 +104,7 @@ def _eval_start_event(self):
     logger.info("Evaluation on {} dataset start".format(self.phase))
 ```
 ##  `_eval_end_event`
-当结束一次evaluate时，该事件被触发。通过继承实现该函数，用户可以在完成一次evaluate操作后进行对应操作，例如计算运行速度
+当结束一次evaluate时，该事件被触发。通过继承实现该函数，用户可以在完成一次evaluate操作后进行对应操作，例如计算运行速度、评估指标等
 
 ```python
 # 代码示例
@@ -151,7 +162,7 @@ def _save_ckpt_interval_event(self):
 ```
 
 ##  `_eval_interval_event`
-调用*finetune_and_eval*接口时，每当命中用户设置的评估周期时（[RunConfig.eval_interval]()），该事件被触发。通过继承实现该函数，用户可以实现定期触发评估操作
+调用*finetune_and_eval*接口时，每当命中用户设置的评估周期时（[RunConfig.eval_interval]()），该事件被触发。通过继承实现该函数，用户可以实现自定义的评估指标计算
 
 ```python
 # 代码示例
