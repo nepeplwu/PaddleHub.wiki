@@ -70,7 +70,7 @@ reader = hub.reader.ClassifyReader(dataset=ds, vocab_path=module.get_vocab_path(
 ```python
 ds = hub.dataset.ChnSentiCorp()
 for e in ds.get_train_examples():
-	print(e.text_a, e.label)
+    print(e.text_a, e.label)
 ```
 
 
