@@ -18,7 +18,8 @@ hub.BasicTask(
 
 ## 基本概念
 
-### phase
+### phase / 执行状态
+
 Task可以有不同的执行状态（训练/测试/预测），在不同状态下所获取到的属性会有区别，例如，当处于训练状态时，通过task获取到的feed_list除了输入特征外，还包括输入label，而处于预测状态时，所获取到的feed_list只包括输入特征
 
 Task通过phase属性来区分不同的状态，对应的关系如下：
@@ -29,14 +30,14 @@ Task通过phase属性来区分不同的状态，对应的关系如下：
 |val, dev, test|评估|
 |predict, inference|预测|
 
-### env
-Task中的每个状态，都会有一个对应的[RunEnv]()对象用于保存该状态下的属性
+### env / 执行环境
+Task中的每个执行状态，都有一个对应的执行环境env（[RunEnv]）用于保存该状态下的属性。当phase发生变化时，env也会发生变化，从而保证用户在不同状态下可以取到正确的属性。
 
 ## Func `phase_guard`
-配合使用python的“with”语句来改变task的phase状态
+配合使用python的“with”语句来改变task的phase状态，在with块中，task的phase为所指定的新phase，退出with块后，恢复上一个phase
 
 **参数**
-> * phase: 所要切换的phase状态
+> * phase: 所要切换的phase状态，必须是[有效的phase状态]()
 >
 
 **示例**
@@ -52,7 +53,7 @@ with task.phase_guard("train"):
 改变task的phase状态
 
 **参数**
-> * phase: 所要切换的phase状态
+> * phase: 所要切换的phase状态，必须是[有效的phase状态]()
 >
 
 **示例**
@@ -187,37 +188,37 @@ task.predict()
 当前环境[RunEnv]()对象
 
 ## Property `py_reader`
-当前环境中的PyReader对象
+当前env中的PyReader对象
 
 ## Property `current_step`
-当前环境所执行过的step数
+当前env所执行过的step数
 
 ## Property `current_epoch`
-当前环境所执行过的epoch数量
+当前env所执行过的epoch数量
 
 ## Property `main_program`
-当前环境对应的主Program，包含训练/评估/预测所需的计算图
+当前env对应的主Program，包含训练/评估/预测所需的计算图
 
 ## Property `startup_program`
-当前环境对应的初始化Program，包含初始化op
+当前env对应的初始化Program，包含初始化op
 
 ## Property `reader`
-当前环境下对应的数据Reader
+当前env下对应的数据Reader
 
 ## Property `loss`
-当前环境下对应的loss Variable，只在test和train phase有效
+当前env下对应的loss Variable，只在test和train phase有效
 
 ## Property `label`
-当前环境下对应的label Variable，只在test和train phase有效
+当前env下对应的label Variable，只在test和train phase有效
 
 ## Property `outputs`
-当前环境下对应的outputs Variable
+当前env下对应的outputs Variable
 
 ## Property `metrics`
-当前环境下对应的metrics Variable，只在test和train phase有效
+当前env下对应的metrics Variable，只在test和train phase有效
 
 ## Property  `feed_list`
-当前环境下对应的feed list
+当前env下对应的feed list
 
 ## Property `fetch_list`
-当前环境下对应的fetch_list
+当前env下对应的fetch_list
