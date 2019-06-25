@@ -1,5 +1,5 @@
 # Class `hub.task.RunEnv`
-PaddleHub的Task通过phase来切换不同的状态（训练/评估/推断等），每个phase都有对应的一个RunEnv对象用于保存对应状态下的重要属性。对于不需要自定义Task的用户来说，本文档并不是必须的
+PaddleHub的Task通过phase来切换不同的状态（训练/评估/预测等），每个phase都有对应的一个RunEnv对象用于保存对应状态下的重要属性。对于不需要自定义Task的用户来说，本文档并不是必须的
 
 ## Property `current_step`
 该环境所执行过的step数
