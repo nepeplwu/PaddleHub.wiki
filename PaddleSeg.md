@@ -1,10 +1,24 @@
 # 训练
-在PaddleSeg中，我们通过pdseg/train.py脚本进行训练
+在PaddleSeg中，我们通过pdseg目录下的train.py脚本进行训练
 
 ## 使用示例
 
+`单卡训练`
 ```shell
-python pdseg/train.py --cfg configs/cityscape.yaml --use_gpu --use_mpio BATCH_SIZE 2
+export CUDA_VISIBLE_DEVICES=0
+python pdseg/train.py --cfg configs/cityscape.yaml BATCH_SIZE 2
+```
+
+`多卡训练`
+```shell
+export CUDA_VISIBLE_DEVICES=0,1
+python pdseg/train.py --cfg configs/cityscape.yaml BATCH_SIZE 4
+```
+
+``
+```shell
+export CUDA_VISIBLE_DEVICES=0,1
+python pdseg/train.py --cfg configs/cityscape.yaml BATCH_SIZE 4
 ```
 
 ## FLAGS
