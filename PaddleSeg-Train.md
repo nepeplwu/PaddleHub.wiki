@@ -49,3 +49,6 @@ python pdseg/train.py --cfg configs/cityscapes.yaml \
                       TRAIN.PRETRAINED_MODEL \
                       DATASET.DATA_DIR 
 ```
+
+### 可视化效果
+当打开do_eval和use_tbx两个开关后，我们可以通过TensorBoard查看训练的效果
