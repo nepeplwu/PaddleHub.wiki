@@ -1,14 +1,14 @@
-PaddleSeg提供了 `训练`/`评估`/`预测(可视化)`/`模型导出` 等四个功能的使用脚本。四个脚本都支持通过不同的FLAG来开启特定功能，也支持通过OPT来修改默认的[训练配置]()。四者的使用方式非常接近，如下：
+PaddleSeg提供了 `训练`/`评估`/`预测(可视化)`/`模型导出` 等四个功能的使用脚本。四个脚本都支持通过不同的Flags来开启特定功能，也支持通过Options来修改默认的[训练配置]()。四者的使用方式非常接近，如下：
 
 ```shell
 # 训练
-python pdseg/train.py ${FLAGS} ${OPTS}
+python pdseg/train.py ${FLAGS} ${OPTIONS}
 # 评估
-python pdseg/eval.py ${FLAGS} ${OPTS}
+python pdseg/eval.py ${FLAGS} ${OPTIONS}
 # 预测/可视化
-python pdseg/vis.py ${FLAGS} ${OPTS}
+python pdseg/vis.py ${FLAGS} ${OPTIONS}
 # 模型导出
-python pdseg/export_model.py ${FLAGS} ${OPTS}
+python pdseg/export_model.py ${FLAGS} ${OPTIONS}
 ```
 
 ## FLAGS
@@ -26,9 +26,9 @@ python pdseg/export_model.py ${FLAGS} ${OPTS}
 |--vis_dir|vis|保存可视化图片的路径|"visual"||
 |--also_save_raw_results|vis|是否保存原始的预测图片|False||
 
-## OPTS
+## OPTIONS
 
-详见[PaddleSeg训练配置]()
+详见`pdseg/utils/config.py`
 
 ## 使用示例
 下面通过一个简单的示例，说明如何使用PaddleSeg提供的预训练模型进行finetune。我们选择基于COCO数据集预训练的deeplabv3+ mobilenet模型作为pretrained模型，在cityscapes数据集上进行finetune。
