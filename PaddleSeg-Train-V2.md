@@ -67,5 +67,19 @@ tensorboard --logdir train_log
 ```
 
 ### 模型评估
+训练完成后，我们可以通过eval.py来评估模型效果。由于我们设置的训练EPOCH数量为300，保存间隔为10，因此一共会产生30个定期保存的模型，加上最终保存的模型，一共有31个模型。我们选择最后保存的模型进行效果的评估：
+```shell
+python pdseg/eval.py --use_gpu TEST.TEST_MODEL xxxx
+```
+
 ### 模型预测/可视化
+我们通过vis.py来评估模型效果。选择最后保存的模型进行效果的评估：
+```shell
+python pdseg/vis.py --use_gpu TEST.TEST_MODEL xxxx
+```
+
 ### 模型导出
+当确定模型效果满足预期后，我们需要通过export_model.py来导出一个可用于部署到服务端预测的模型：
+```shell
+python pdseg/exort_model.py
+```
