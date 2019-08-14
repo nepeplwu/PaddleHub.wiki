@@ -1,0 +1,58 @@
+# 训练
+在PaddleSeg中，我们通过pdseg目录下的train.py脚本进行训练。train.py支持通过不同的FLAG来开启特定功能，也支持通过OPT来修改默认的[训练配置]()。使用方式如下：
+```shell
+python pdseg/train.py ${FLAGS} ${OPTS}
+```
+
+## FLAGS
+
+|FLAG|用途|默认值|备注|
+|-|-|-|-|
+|--use_gpu|是否使用GPU进行训练|False||
+|--use_mpio|是否使用多线程进行IO处理|False|打开该开关会占用一定量的CPU内存，但是可以提高训练速度。PS：windows平台下不支持该功能|
+|--cfg|配置文件路径|None||
+|--use_tbx|是否使用tensorboardX记录训练数据|False||
+|--log_steps|训练日志的打印周期（单位为step）|10||
+|--debug|是否打印debug信息|False||
+|--tbx_log_dir|tensorboardX的日志路径|None||
+|--do_eval|是否在保存模型时进行效果评估|False||
+
+## OPTS
+
+详见[PaddleSeg训练配置]()
+
+## 使用示例
+下面通过一个简单的示例，说明如何使用PaddleSeg提供的预训练模型进行finetune。我们选择基于COCO数据集预训练的deeplabv3+ mobilenet模型作为pretrained模型，在cityscapes数据集上进行finetune。
+### 下载预训练模型
+```shell
+# 下载预训练模型
+wget https://bj.bcebos.com/v1/paddleseg/deeplabv3plus_coco_bn_init.tgz
+# 解压缩到当前路径下
+tar xvzf deeplabv3plus_coco_bn_init.tgz
+```
+### 下载cityscape数据集
+```shell
+# 下载cityscapes数据集
+wget https://paddleseg.bj.bcebos.com/dataset/cityscapes.tar
+# 解压缩到当前路径下
+tar xvf cityscapes.tar
+```
+### Finetune
+接着开始Finetune，为了方便体验，我们在configs目录下放置了cityscapes的一些相应配置。我们选择两张GPU进行训练，并且指定总BATCH_SIZE为8（平分到每张卡上的BATCH_SIZE为4）。
+```
+export CUDA_VISIBLE_DEVICES=0,1
+python pdseg/train.py --cfg configs/cityscapes.yaml \
+                      --use_gpu \
+                      --do_eval \
+                      --use_tbx \
+                      --tbx_log_dir train_log
+                      BATCH_SIZE 4 \
+                      TRAIN.PRETRAINED_MODEL \
+                      DATASET.DATA_DIR 
+```
+
+### 可视化效果
+当打开do_eval和use_tbx两个开关后，我们可以通过TensorBoard查看训练的效果
+```shell
+tensorboard --logdir train_log
+```
