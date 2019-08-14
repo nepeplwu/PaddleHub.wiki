@@ -40,5 +40,12 @@ tar xvf cityscapes.tar
 ### Finetune
 接着开始Finetune，为了方便体验，我们在configs目录下放置了cityscapes的一些相应配置。我们选择两张GPU进行训练，并且指定总BATCH_SIZE为8（平分到每张卡上的BATCH_SIZE为4）。
 ```
-python pdseg/train.py --cfg configs/cityscapes.yaml --use_gpu --do_eval --use_tbx BATCH_SIZE 4 TRAIN.PRETRAINED_MODEL DATASET.DATA_DIR 
+export CUDA_VISIBLE_DEVICES=0,1
+python pdseg/train.py --cfg configs/cityscapes.yaml \
+                      --use_gpu \
+                      --do_eval \
+                      --use_tbx \
+                      BATCH_SIZE 4 \
+                      TRAIN.PRETRAINED_MODEL \
+                      DATASET.DATA_DIR 
 ```
