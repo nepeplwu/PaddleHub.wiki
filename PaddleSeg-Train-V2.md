@@ -60,8 +60,12 @@ python pdseg/train.py --cfg configs/cityscapes.yaml \
                       DATASET.DATA_DIR 
 ```
 
-### 可视化效果
+### 训练过程可视化
 当打开do_eval和use_tbx两个开关后，我们可以通过TensorBoard查看训练的效果
 ```shell
 tensorboard --logdir train_log
 ```
+
+### 模型评估
+### 模型预测/可视化
+### 模型导出
