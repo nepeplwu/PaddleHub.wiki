@@ -9,7 +9,7 @@ python pdseg/train.py ${FLAGS} ${OPTS}
 |FLAG|用途|默认值|备注|
 |-|-|-|-|
 |--use_gpu|是否使用GPU进行训练|False||
-|--use_mpio|是否使用多线程进行IO处理|False|windows平台下不支持该功能|
+|--use_mpio|是否使用多线程进行IO处理|False|打开该开关会占用一定量的CPU内存，但是可以提高训练速度。PS：windows平台下不支持该功能|
 |--cfg|配置文件路径|None||
 |--use_tbx|是否使用tensorboardX记录训练数据|False||
 |--log_steps|训练日志的打印周期（单位为step）|10||
@@ -45,6 +45,7 @@ python pdseg/train.py --cfg configs/cityscapes.yaml \
                       --use_gpu \
                       --do_eval \
                       --use_tbx \
+                      --tbx_log_dir train_log
                       BATCH_SIZE 4 \
                       TRAIN.PRETRAINED_MODEL \
                       DATASET.DATA_DIR 
@@ -52,3 +53,6 @@ python pdseg/train.py --cfg configs/cityscapes.yaml \
 
 ### 可视化效果
 当打开do_eval和use_tbx两个开关后，我们可以通过TensorBoard查看训练的效果
+```shell
+tensorboard --logdir train_log
+```
