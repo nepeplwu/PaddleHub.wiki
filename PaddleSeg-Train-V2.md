@@ -1,7 +1,14 @@
-# 训练
-在PaddleSeg中，我们通过pdseg目录下的train.py脚本进行训练。train.py支持通过不同的FLAG来开启特定功能，也支持通过OPT来修改默认的[训练配置]()。使用方式如下：
+PaddleSeg提供了 训练/评估/预测(可视化)/模型导出 等四个功能的使用脚本。支持通过不同的FLAG来开启特定功能，也支持通过OPT来修改默认的[训练配置]()。使用方式如下：
+
 ```shell
+# 训练
 python pdseg/train.py ${FLAGS} ${OPTS}
+# 评估
+python pdseg/eval.py ${FLAGS} ${OPTS}
+# 预测/可视化
+python pdseg/vis.py ${FLAGS} ${OPTS}
+# 模型导出
+python pdseg/export_model.py ${FLAGS} ${OPTS}
 ```
 
 ## FLAGS
