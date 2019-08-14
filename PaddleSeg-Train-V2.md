@@ -1,4 +1,4 @@
-PaddleSeg提供了 训练/评估/预测(可视化)/模型导出 等四个功能的使用脚本。支持通过不同的FLAG来开启特定功能，也支持通过OPT来修改默认的[训练配置]()。使用方式如下：
+PaddleSeg提供了 `训练`/`评估`/`预测(可视化)`/`模型导出` 等四个功能的使用脚本。四个脚本都支持通过不同的FLAG来开启特定功能，也支持通过OPT来修改默认的[训练配置]()。四者的使用方式非常接近，如下：
 
 ```shell
 # 训练
@@ -13,16 +13,18 @@ python pdseg/export_model.py ${FLAGS} ${OPTS}
 
 ## FLAGS
 
-|FLAG|用途|默认值|备注|
-|-|-|-|-|
-|--use_gpu|是否使用GPU进行训练|False||
-|--use_mpio|是否使用多线程进行IO处理|False|打开该开关会占用一定量的CPU内存，但是可以提高训练速度。PS：windows平台下不支持该功能|
-|--cfg|配置文件路径|None||
-|--use_tbx|是否使用tensorboardX记录训练数据|False||
-|--log_steps|训练日志的打印周期（单位为step）|10||
-|--debug|是否打印debug信息|False||
-|--tbx_log_dir|tensorboardX的日志路径|None||
-|--do_eval|是否在保存模型时进行效果评估|False||
+|FLAG|支持脚本|用途|默认值|备注|
+|-|-|-|-|-|
+|--cfg|ALL|配置文件路径|None||
+|--use_gpu|train/eval/vis|是否使用GPU进行训练|False||
+|--use_mpio|train/eval|是否使用多线程进行IO处理|False|打开该开关会占用一定量的CPU内存，但是可以提高训练速度。PS：windows平台下不支持该功能|
+|--use_tbx|train|是否使用tensorboardX记录训练数据|False||
+|--log_steps|train|训练日志的打印周期（单位为step）|10||
+|--debug|train|是否打印debug信息|False||
+|--tbx_log_dir|train|tensorboardX的日志路径|None||
+|--do_eval|train|是否在保存模型时进行效果评估|False||
+|--vis_dir|vis|保存可视化图片的路径|"visual"||
+|--also_save_raw_results|vis|是否保存原始的预测图片|False||
 
 ## OPTS
 
