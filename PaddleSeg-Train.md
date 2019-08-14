@@ -22,7 +22,7 @@ python pdseg/train.py ${FLAGS} ${OPTS}
 详见[PaddleSeg训练配置]()
 
 ## 使用示例
-下面会通过一个简单的示例，说明如何使用PaddleSeg提供的预训练模型进行finetune。我们选择基于COCO数据集预训练的deeplabv3+ mobilenet模型作为pretrained模型，在cityscapes数据集上进行finetune。
+下面通过一个简单的示例，说明如何使用PaddleSeg提供的预训练模型进行finetune。我们选择基于COCO数据集预训练的deeplabv3+ mobilenet模型作为pretrained模型，在cityscapes数据集上进行finetune。
 ### 下载预训练模型
 ```shell
 # 下载预训练模型
