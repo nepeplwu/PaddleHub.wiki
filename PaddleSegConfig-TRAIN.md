@@ -34,9 +34,9 @@
 False
 
 ### 注意事项
-* 当该字段被置为True且[PRETRAINED_MODEL](#PRETRAINED_MODEL)不存在时，该选项不生效
-* 当该字段被置为True且PRETRAINED_MODEL存在时，PaddleSeg会恢复到上一次训练的最近一个epoch，并且恢复训练过程中的临时变量（如已经衰减过的学习率，Optimizer的动量数据等）
-* 当该字段被置为True且PRETRAINED_MODEL存在时，PRETRAINED_MODEL路径的最后一个目录必须为int数值或者字符串`final`，PaddleSeg会将int数值作为当前起始EPOCH继续训练，若目录为`final`，则不会继续训练。若目录不满足上述条件，PaddleSeg会抛出错误。
+* 当该字段被置为True且[`PRETRAINED_MODEL`](#PRETRAINED_MODEL)不存在时，该选项不生效
+* 当该字段被置为True且`PRETRAINED_MODEL`存在时，PaddleSeg会恢复到上一次训练的最近一个epoch，并且恢复训练过程中的临时变量（如已经衰减过的学习率，Optimizer的动量数据等）
+* 当该字段被置为True且`PRETRAINED_MODEL`存在时，PRETRAINED_MODEL路径的最后一个目录必须为int数值或者字符串`final`，PaddleSeg会将int数值作为当前起始EPOCH继续训练，若目录为`final`，则不会继续训练。若目录不满足上述条件，PaddleSeg会抛出错误。
 
 <br/>
 <br/>
