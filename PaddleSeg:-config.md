@@ -1,30 +1,35 @@
 ## `DATA_DIR`
 
 数据集主目录，PaddleSeg在读取 train/eval/val/vis 等文件列表时，会将列表中的文件名与主目录拼接得到图片的绝对路径
+
 <br/>
 <br/>
 
 ## `TRAIN_FILE_LIST`
 
 训练集列表，调用`pdseg/train.py`进行训练时，会读取该列表中的图片进行训练
+
 <br/>
 <br/>
 
 ## `VAL_FILE_LIST`
 
 验证集列表，调用`pdseg/eval.py`进行效果评估时，会读取该列表中的图片进行评估
+
 <br/>
 <br/>
 
 ## `TEST_FILE_LIST`
 
 测试集列表，调用`pdseg/vis.py`进行可视化展示时，会读取该列表中的图片进行预测
+
 <br/>
 <br/>
 
 ## `VIS_FILE_LIST`
 
 可视化列表，调用`pdseg/train.py`进行训练时，如果打开了--use_tbx开关，则在每次模型保存的时候，会读取该列表中的图片进行可视化
+
 <br/>
 <br/>
 
@@ -35,12 +40,14 @@
 ### 注意事项
 
 数据集中的label标注必须为0 ~ NUM_CLASSES - 1，如果label设置错误，会导致计算IOU时出现异常
+
 <br/>
 <br/>
 
 ## `IMAGE_TYPE`
 
 图片类型，支持`rgb`、`rgba`、`gray`三种格式
+
 <br/>
 <br/>
 
@@ -57,6 +64,7 @@ mydata/train/image3.jpg|mydata/train/image3.label.jpg
 mydata/train/image4.jpg|mydata/train/image4.label.jpg
 ...
 ```
+
 <br/>
 <br/>
 
