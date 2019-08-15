@@ -122,4 +122,8 @@ mydata/train/image4.jpg|mydata/train/image4.label.jpg
 <br/>
 
 ## `IGNORE_INDEX`
-需要忽略的像素标签值
+需要忽略的像素标签值，label中所有标记为该值的像素不会参与到loss的计算以及IOU、Acc等指标的计算
+
+### 默认值
+
+255
