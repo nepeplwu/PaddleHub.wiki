@@ -1,6 +1,6 @@
 ## `DATA_DIR`
 
-数据集主目录，PaddleSeg在读取 train/eval/val/vis 等文件列表时，会将列表中的文件名与主目录拼接得到图片的绝对路径
+数据集主目录，PaddleSeg在读取数据文件列表时，会将列表中的文件名与主目录拼接得到图片的绝对路径
 
 <br/>
 <br/>
@@ -9,12 +9,22 @@
 
 训练集列表，调用`pdseg/train.py`进行训练时，会读取该列表中的图片进行训练
 
+文件列表由多行组成，每一行的格式为
+```
+<img_path><sep><label_path>
+```
+
 <br/>
 <br/>
 
 ## `VAL_FILE_LIST`
 
 验证集列表，调用`pdseg/eval.py`进行效果评估时，会读取该列表中的图片进行评估
+
+文件列表由多行组成，每一行的格式为
+```
+<img_path><sep><label_path>
+```
 
 <br/>
 <br/>
@@ -23,12 +33,22 @@
 
 测试集列表，调用`pdseg/vis.py`进行可视化展示时，会读取该列表中的图片进行预测
 
+文件列表由多行组成，每一行的格式为
+```
+<img_path><sep><label_path>
+```
+
 <br/>
 <br/>
 
 ## `VIS_FILE_LIST`
 
 可视化列表，调用`pdseg/train.py`进行训练时，如果打开了--use_tbx开关，则在每次模型保存的时候，会读取该列表中的图片进行可视化
+
+文件列表由多行组成，每一行的格式为
+```
+<img_path><sep><label_path>
+```
 
 <br/>
 <br/>
