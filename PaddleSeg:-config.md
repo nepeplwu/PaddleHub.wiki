@@ -1,4 +1,4 @@
-# cfg.DATASET.DATA_DIR`
+# cfg.DATASET.DATA_DIR
 
 `含义`
 数据集根目录
