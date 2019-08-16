@@ -9,6 +9,30 @@
 <br/>
 <br/>
 
+## `LR_WARMUP`
+
+学习率是否使用warmup策略(从0逐步上升到初始值)
+
+### 默认值
+
+False
+
+<br/>
+<br/>
+
+
+## `LR_WARMUP_STEP`
+
+学习率warmup的步数，仅当[`LR_WARMUP`](#LR_WARMUP)为True时生效
+
+### 默认值
+
+500
+
+<br/>
+<br/>
+
+
 ## `LR_POLICY`
 
 学习率的衰减策略，支持`poly` `piecewise` `cosine`三种策略
