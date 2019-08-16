@@ -4,7 +4,8 @@
 ## 默认值
 无（需要用户自己填写）
 
-
+<br/>
+<br/>
 
 ## `PRETRAINED_MODEL`
 预训练模型路径
@@ -20,7 +21,8 @@
 
 *若指定了该字段，且路径存在，但是部分参数不存在或者shape无法对应，则该部分参数随机初始化
 
-
+<br/>
+<br/>
 
 ## `RESUME`
 是否从预训练模型中恢复参数并继续训练
@@ -36,7 +38,8 @@ False
 
 * 当该字段被置为True且PRETRAINED_MODEL存在时，PRETRAINED_MODEL路径的最后一个目录必须为int数值或者字符串final，PaddleSeg会将int数值作为当前起始EPOCH继续训练，若目录为final，则不会继续训练。若目录不满足上述条件，PaddleSeg会抛出错误。
 
-
+<br/>
+<br/>
 
 ## `SYNC_BATCH_NORM`
 是否在多卡间同步BN的均值和方差
