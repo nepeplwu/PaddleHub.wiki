@@ -11,7 +11,7 @@ Resnet backbone的depth multiper
 
 ## `LAYERS`
 
-Resnet backbone的层数，支持`18` `34` `50` `101` `152`等五种
+ResNet backbone的层数，支持`18` `34` `50` `101` `152`等五种
 
 ### 默认值
 
