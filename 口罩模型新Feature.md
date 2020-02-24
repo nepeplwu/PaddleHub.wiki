@@ -25,7 +25,7 @@ def face_detection(
 ### 调用示例
 ```python
 module = hub.Module(name="pyramidbox_lite_server_mask", version="1.1.0")
-input_data = {"image":["/PATH/TO/IMAGE"]
+input_data = {"image":["/PATH/TO/IMAGE"]}
 module.face_detection(data=input_data, shrink=0.2)
 ```
 
@@ -41,7 +41,7 @@ module.face_detection(data=input_data, shrink=0.2)
 ### 调用示例
 ```python
 module = hub.Module(name="pyramidbox_lite_server_mask", version="1.1.0")
-input_data = {"image":["/PATH/TO/IMAGE"]
+input_data = {"image":["/PATH/TO/IMAGE"]}
 module.face_detection(data=input_data, use_multi_scale=True)
 ```
 
